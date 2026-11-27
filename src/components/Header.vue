@@ -16,7 +16,7 @@ header a {
 }
 
 header {
-  background-color: #00A1E4;
+  background-color: #67c2e9;
   display: flex;
   justify-content: center;
   gap: 40px;
@@ -25,8 +25,6 @@ header {
   position: sticky;
   top: 0;
   z-index: 1000;
-  box-shadow: 4px 16px 16px #9ab0b9;
-
 }
 
 a:hover {

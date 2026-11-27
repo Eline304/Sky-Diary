@@ -53,17 +53,28 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
-.offline-message {
-  color: #b91c1c;
-  padding: 12px 32px;
-  text-align: end;
-  font-weight: 500;
-}
 
-.online-message {
-  color: #166534;
+.online-message,
+.offline-message {
+  position: fixed;
+  top: 8px;
+  left: 0;
+  width: 100%;
+  box-sizing: border-box;
+  z-index: 1000;
+  background-color: transparent;
   padding: 8px 32px;
   text-align: end;
   font-size: 14px;
+  font-weight: 500;
 }
+
+.offline-message {
+  color: #ef4444;
+}
+
+.online-message {
+  color: #22c55e;
+}
+
 </style>

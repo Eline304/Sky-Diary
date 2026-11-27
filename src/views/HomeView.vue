@@ -2,36 +2,57 @@
 import { useTripStore } from '@/stores/tripStore'
 import TripTimeline from '@/components/TripTimeline.vue'
 import BaseButton from '@/components/Button.vue'
+import Globe from '@/components/Globe.vue'
 
 const tripStore = useTripStore()
 </script>
 
 <template>
   <main class="trips-page">
-    <div class="add-trip-button">
-      <BaseButton @click="$router.push('/trips/new')">
-        Add trip
-      </BaseButton>
-    </div>
+    <Globe />
 
-    <TripTimeline :trips="tripStore.trips" />
+    <div class="overlay">
+      <div class="timeline-container">
+        <!-- <TripTimeline :trips="tripStore.trips" /> -->
+      </div>
+
+      <div class="add-trip-button">
+        <BaseButton @click="$router.push('/trips/new')">
+          Add trip
+        </BaseButton>
+      </div>
+    </div>
   </main>
 </template>
 
 <style scoped>
 .trips-page {
+  position: relative;
   width: 100%;
-  max-width: 1600px;
-  margin: 0 auto;
-  padding: 24px;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
 }
 
-.add-trip-button {
-  display: flex;
-  justify-content: flex-end;
-  margin-bottom: 2em;
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
 }
+
+/* .timeline-container {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  width: 350px;
+  pointer-events: auto;
+} */
+
+.add-trip-button {
+  position: absolute;
+  top: 24px;
+  right: 48px;
+  pointer-events: auto;
+}
+
 </style>
